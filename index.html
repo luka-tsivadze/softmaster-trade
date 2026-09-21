@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanned Basket Checkout</title>
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" defer></script>
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="catalogue-shell">
+    <header class="catalogue-content catalogue-header" aria-labelledby="catalogue-title">
+      <div class="header-titles">
+        <div id="catalogue-eyebrow" class="eyebrow"></div>
+        <h1 id="catalogue-title" class="catalogue-title"></h1>
+      </div>
+      <div class="header-actions">
+        <div class="item-count" aria-label="Number of products currently shown">
+          <i data-lucide="shopping-bag" aria-hidden="true"></i>
+          <span id="item-count-text">0 items</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="catalogue-content" aria-label="Catalogue items">
+      <!-- Master Checkout Bar -->
+     <!-- Master Checkout Bar -->
+<section id="checkout-bar" class="checkout-bar hidden">
+  <div class="checkout-bar-inner">
+    <div class="checkout-bar-info">
+      <i data-lucide="qr-code" class="qr-icon-hero" aria-hidden="true"></i>
+      <div>
+        <h3>Ready to Pay?</h3>
+        <p>Generate a consolidated barcode for cash register scanning</p>
+      </div>
+    </div>
+
+    <!-- Total Sum Badge -->
+    <div class="checkout-total-wrap">
+      <span class="total-label">Total Amount</span>
+      <span id="cart-total-amount" class="total-amount">$0.00</span>
+    </div>
+
+    <button id="master-qr-btn" class="master-qr-button" type="button">
+      <span id="master-qr-label">Generate Master QR</span>
+      <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>
+
+      <!-- Items Grid -->
+      <section id="catalogue-grid" class="catalogue-grid" aria-live="polite"></section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="empty-state hidden" aria-labelledby="empty-state-title">
+        <div class="empty-state-inner">
+          <div class="empty-icon" aria-hidden="true">
+            <i data-lucide="package-open"></i>
+          </div>
+          <h2 id="empty-state-title" class="empty-title"></h2>
+          <p id="empty-state-copy" class="empty-copy"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Master QR Display -->
+  <div id="qr-modal" class="qr-modal hidden" aria-hidden="true">
+    <div class="qr-modal-backdrop"></div>
+    <div class="qr-modal-dialog">
+      <button id="close-modal-btn" class="close-modal-btn" type="button" aria-label="Close modal">&times;</button>
+      <div class="qr-modal-header">
+        <h2>Checkout QR Code</h2>
+        <p>Scan this QR code at the register to import all cart items.</p>
+      </div>
+      <div class="qr-modal-body">
+        <div id="qrcode-container" class="qrcode-container"></div>
+      </div>
+      <div class="qr-modal-footer">
+        <button id="finish-checkout-btn" class="finish-btn" type="button">Done & Clear Basket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Card Template (No Images) -->
+  <template id="product-card-template">
+    <article class="product-card">
+      <div class="product-main">
+        <div class="product-header">
+          <h2 class="product-name"></h2>
+          <span class="quantity-badge hidden"></span>
+        </div>
+        <div class="product-code-meta">
+          <span class="code-label"></span>
+          <code class="product-code"></code>
+        </div>
+      </div>
+      <div class="product-price-tag">
+        <span class="product-price"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
